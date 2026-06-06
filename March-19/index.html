@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folder Architect</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+      background: #f4f4f4;
+    }
+
+    .folder {
+      margin-left: 20px;
+    }
+
+    button {
+      margin: 10px 0;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Folder Architect</h2>
+
+<button onclick="showFolders()">Show Folder Structure</button>
+
+<div id="output"></div>
+
+<script>
+
+// Folder structure using object
+let folders = {
+  "2026": {
+    "March": ["Assignment1.txt", "Assignment2.txt"],
+    "February": ["Task1.txt"]
+  },
+  "2025": {
+    "December": ["Project.doc"]
+  }
+};
+
+// Function to display folders
+function showFolders() {
+  let output = "";
+
+  for (let year in folders) {
+    output += "<h3>" + year + "</h3>";
+
+    for (let month in folders[year]) {
+      output += "<div class='folder'><b>" + month + "</b><ul>";
+
+      folders[year][month].forEach(file => {
+        output += "<li>" + file + "</li>";
+      });
+
+      output += "</ul></div>";
+    }
+  }
+
+  document.getElementById("output").innerHTML = output;
+}
+
+</script>
+
+</body>
+</html>

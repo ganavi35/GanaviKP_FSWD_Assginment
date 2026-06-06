@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Manager</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            margin: auto;
+        }
+
+        input {
+            margin: 5px;
+            padding: 8px;
+            width: 80%;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🎓 Student Manager</h2>
+
+    <input type="text" id="name" placeholder="Student Name"><br>
+    <input type="number" id="marks1" placeholder="Marks 1"><br>
+    <input type="number" id="marks2" placeholder="Marks 2"><br>
+    <input type="number" id="marks3" placeholder="Marks 3"><br>
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+
+// Array to store students
+let students = [];
+
+// Function to add student
+function addStudent() {
+
+    let name = document.getElementById("name").value;
+    let m1 = Number(document.getElementById("marks1").value);
+    let m2 = Number(document.getElementById("marks2").value);
+    let m3 = Number(document.getElementById("marks3").value);
+
+    // Object for student
+    let student = {
+        name: name,
+        marks: [m1, m2, m3]
+    };
+
+    students.push(student);
+
+    displayStudents();
+}
+
+// Function to display students
+function displayStudents() {
+    let output = "";
+
+    students.forEach(function(s) {
+
+        // Calculate average
+        let sum = 0;
+        s.marks.forEach(function(mark) {
+            sum += mark;
+        });
+
+        let avg = sum / s.marks.length;
+
+        output += "<p><b>" + s.name + "</b> - Average: " + avg.toFixed(2) + "</p>";
+    });
+
+    document.getElementById("output").innerHTML = output;
+}
+
+</script>
+
+</body>
+</html>

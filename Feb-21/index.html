@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Hero Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 50px;
+            min-height: 100vh;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+        }
+
+        /* Text Content */
+        .hero-text {
+            max-width: 50%;
+        }
+
+        .hero-text h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: white;
+            color: #2575fc;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Image */
+        .hero img {
+            width: 350px;
+            border-radius: 10px;
+        }
+
+        /* 📱 Responsive (Mobile) */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+
+            .hero-text {
+                max-width: 100%;
+            }
+
+            .hero img {
+                width: 250px;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="hero">
+
+    <div class="hero-text">
+        <h1>Welcome to My Website</h1>
+        <p>
+            I am a Computer Science student passionate about building modern web applications 
+            and solving real-world problems.
+        </p>
+        <a href="#" class="btn">Get Started</a>
+    </div>
+
+    <div>
+        <img src="https://via.placeholder.com/350" alt="Hero Image">
+    </div>
+
+</section>
+
+</body>
+</html>

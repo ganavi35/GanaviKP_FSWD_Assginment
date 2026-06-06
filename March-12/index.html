@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Signup Form</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 320px;
+      margin: auto;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+
+    button {
+      padding: 10px;
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Signup Form</h2>
+
+  <input type="text" id="name" placeholder="Enter Name"><br>
+  <input type="email" id="email" placeholder="Enter Email"><br>
+  <input type="password" id="password" placeholder="Enter Password"><br>
+
+  <button onclick="validateForm()">Sign Up</button>
+
+  <p id="message"></p>
+</div>
+
+<script>
+
+function validateForm() {
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let msg = document.getElementById("message");
+
+  // Name validation
+  if (name === "") {
+    msg.innerText = "Name is required";
+    msg.className = "error";
+    return;
+  }
+
+  // Email validation
+  if (!email.includes("@") || !email.includes(".")) {
+    msg.innerText = "Enter valid email";
+    msg.className = "error";
+    return;
+  }
+
+  // Password strength validation
+  if (password.length < 6) {
+    msg.innerText = "Password must be at least 6 characters";
+    msg.className = "error";
+    return;
+  }
+
+  if (!/[A-Z]/.test(password)) {
+    msg.innerText = "Password must include at least one uppercase letter";
+    msg.className = "error";
+    return;
+  }
+
+  if (!/[0-9]/.test(password)) {
+    msg.innerText = "Password must include at least one number";
+    msg.className = "error";
+    return;
+  }
+
+  // Success
+  msg.innerText = "Signup Successful";
+  msg.className = "success";
+}
+
+</script>
+
+</body>
+</html>

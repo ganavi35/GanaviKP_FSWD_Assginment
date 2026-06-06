@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+            padding: 50px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🎯 Guess the Number</h2>
+    <p>Enter a number between 1 and 10</p>
+
+    <label for="guess">Enter your guess:</label><br>
+<input type="number" id="guess" placeholder="Enter number (1-10)">
+    <br>
+    <button onclick="checkGuess()">Guess</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+let number = Math.floor(Math.random() * 10) + 1;
+let attempts = 0;
+
+// Function
+function checkGuess() {
+    let userGuess = Number(document.getElementById("guess").value);
+    attempts++;
+
+    // Conditions
+    if (userGuess > number) {
+        document.getElementById("result").innerText = "Too High!";
+    } 
+    else if (userGuess < number) {
+        document.getElementById("result").innerText = "Too Low!";
+    } 
+    else if (userGuess === number) {
+        document.getElementById("result").innerText = 
+        "🎉 Correct! Attempts: " + attempts;
+    } 
+    else {
+        document.getElementById("result").innerText = "Enter valid number!";
+    }
+}
+</script>
+
+</body>
+</html>
